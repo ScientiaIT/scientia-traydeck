@@ -14,7 +14,7 @@ A lightweight Windows system tray menu that you define yourself: open folders an
 | Run commands | Runs several CMD or PowerShell commands, one per line, in a visible console or hidden with an output log. It can stop at the first error and run as administrator. |
 | Submenu / Separator | Organize the menu. Submenus can be nested. |
 
-Items can have their own icon and, if they run something, a global hotkey. The interface is available in Spanish and English.
+Items can have their own icon and, if they run something, a global hotkey. The interface is available in Spanish, English and Portuguese.
 
 ## Usage
 
@@ -24,13 +24,13 @@ Items can have their own icon and, if they run something, a global hotkey. The i
 
 ## Building
 
-You need Visual Studio 2022 17.14 or later with the **.NET desktop development** workload and the .NET Framework 4.8 targeting pack. Open `src\TrayDeck.slnx` and build, or from a Developer Command Prompt:
+You need Visual Studio 2022 17.14 or later with the **.NET desktop development** workload and the .NET Framework 4.8 targeting pack. Open `src\Scientia.TrayDeck.slnx` and build, or from a Developer Command Prompt:
 
 ```
-msbuild src\TrayDeck.slnx /p:Configuration=Release
+msbuild src\Scientia.TrayDeck.slnx /p:Configuration=Release
 ```
 
-The result is in `src\TrayDeck\bin\Release`.
+The result is in `src\Scientia.TrayDeck\bin\Release`.
 
 ## Files
 
@@ -80,4 +80,4 @@ Example:
 
 ## Adding a language
 
-All the texts are in `src/TrayDeck/L.cs`. Add the language code and name, and one more column to each entry.
+All the texts are in `src/Scientia.TrayDeck/L.cs`. Add the language code and name, and one more column to each entry.

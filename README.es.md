@@ -14,7 +14,7 @@ Un menú liviano para el systray de Windows, definido por el usuario: abre carpe
 | Ejecutar comandos | Ejecuta varios comandos de CMD o PowerShell, uno por línea, en una consola visible u oculta con log de salida. Puede frenar ante el primer error y ejecutarse como administrador. |
 | Submenú / Separador | Organizan el menú. Los submenús se pueden anidar. |
 
-Las opciones pueden tener un ícono propio y, si ejecutan algo, un atajo de teclado global. La interfaz está en español e inglés.
+Las opciones pueden tener un ícono propio y, si ejecutan algo, un atajo de teclado global. La interfaz está en español, inglés y portugués.
 
 ## Uso
 
@@ -24,13 +24,13 @@ Las opciones pueden tener un ícono propio y, si ejecutan algo, un atajo de tecl
 
 ## Compilación
 
-Hace falta Visual Studio 2022 17.14 o posterior con la carga de trabajo **Desarrollo de escritorio de .NET** y el paquete de compatibilidad (targeting pack) de .NET Framework 4.8. Abrir `src\TrayDeck.slnx` y compilar, o desde un Developer Command Prompt:
+Hace falta Visual Studio 2022 17.14 o posterior con la carga de trabajo **Desarrollo de escritorio de .NET** y el paquete de compatibilidad (targeting pack) de .NET Framework 4.8. Abrir `src\Scientia.TrayDeck.slnx` y compilar, o desde un Developer Command Prompt:
 
 ```
-msbuild src\TrayDeck.slnx /p:Configuration=Release
+msbuild src\Scientia.TrayDeck.slnx /p:Configuration=Release
 ```
 
-El resultado queda en `src\TrayDeck\bin\Release`.
+El resultado queda en `src\Scientia.TrayDeck\bin\Release`.
 
 ## Archivos
 
@@ -80,4 +80,4 @@ Ejemplo:
 
 ## Agregar un idioma
 
-Todos los textos están en `src/TrayDeck/L.cs`. Hay que sumar el código y el nombre del idioma, y una columna más en cada entrada.
+Todos los textos están en `src/Scientia.TrayDeck/L.cs`. Hay que sumar el código y el nombre del idioma, y una columna más en cada entrada.

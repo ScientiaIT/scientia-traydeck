@@ -11,7 +11,7 @@ namespace Scientia.TrayDeck
     [DataContract]
     public sealed class AppConfig
     {
-        /// <summary>"auto", "es" o "en".</summary>
+        /// <summary>"auto", "es", "en" o "pt".</summary>
         [DataMember(Name = "language", Order = 0)]
         public string Language { get; set; } = "auto";
 

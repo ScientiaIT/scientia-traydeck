@@ -10,12 +10,12 @@ Old-style (non-SDK) csproj, so build with Visual Studio's MSBuild. It is not on 
 
 ```powershell
 $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -prerelease -products * -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe'
-& $msbuild src\TrayDeck.slnx /p:Configuration=Release /v:minimal
+& $msbuild src\Scientia.TrayDeck.slnx /p:Configuration=Release /v:minimal
 ```
 
-Output: `src\TrayDeck\bin\<Configuration>\TrayDeck.exe`. There are no tests and no linter.
+Output: `src\Scientia.TrayDeck\bin\<Configuration>\TrayDeck.exe`. There are no tests and no linter.
 
-- New `.cs` files must be added to `TrayDeck.csproj` as `<Compile Include>`; there is no globbing.
+- New `.cs` files must be added to `Scientia.TrayDeck.csproj` as `<Compile Include>`; there is no globbing.
 - `LangVersion` is 7.3: no newer C# syntax.
 - The root namespace is `Scientia.TrayDeck`, but the assembly is `TrayDeck`. The icon is loaded with `new Icon(typeof(TrayContext), "app.ico")`, so its `LogicalName` in the csproj must keep the namespace as prefix.
 
@@ -47,6 +47,6 @@ A new per-entry field usually needs: the `DataMember`, a row in the `EntryEditor
 
 ## Conventions
 
-- All UI text goes through `L.T(key)`, with one column per language (`es`, `en`) in `L.cs`. A missing key throws at runtime.
+- All UI text goes through `L.T(key)`, with one column per language (`es`, `en`, `pt`) in `L.cs`. A missing key throws at runtime.
 - Code comments are in Spanish; identifiers are in English. `.cs` files are UTF-8 with BOM.
 - `README.md` and `README.es.md` are translations of each other: update both.
