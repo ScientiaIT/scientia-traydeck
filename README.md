@@ -4,6 +4,8 @@
 
 A lightweight Windows system tray menu that you define yourself: open folders and web links, start applications and run lists of commands. It has no external dependencies and uses .NET Framework 4.8, which Windows 11 already includes.
 
+![TrayDeck menu with a submenu open](docs/images/menu.en.png)
+
 ## Menu items
 
 | Type | What it does |
@@ -21,6 +23,8 @@ Items can have their own icon and, if they run something, a global hotkey. The i
 1. Run `Scientia.TrayDeck.exe`. The first time, it opens the settings and registers itself to start with Windows. You can turn that off in the same window.
 2. Add items and save. Drag items onto a submenu to move them into it.
 3. Click the tray icon to open the menu. If you can't see it, look in the hidden icons area of the taskbar. Running `Scientia.TrayDeck.exe` again opens the settings.
+
+![Settings window editing a list of commands](docs/images/settings.en.png)
 
 ## Building
 

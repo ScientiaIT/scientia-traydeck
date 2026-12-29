@@ -4,6 +4,8 @@
 
 Un menú liviano para el systray de Windows, definido por el usuario: abre carpetas y enlaces web, inicia aplicaciones y ejecuta listas de comandos. No tiene dependencias externas y usa .NET Framework 4.8, que ya viene con Windows 11.
 
+![Menú de TrayDeck con un submenú abierto](docs/images/menu.es.png)
+
 ## Opciones del menú
 
 | Tipo | Qué hace |
@@ -21,6 +23,8 @@ Las opciones pueden tener un ícono propio y, si ejecutan algo, un atajo de tecl
 1. Ejecutar `Scientia.TrayDeck.exe`. La primera vez abre la configuración y se registra para iniciar con Windows. Se puede desactivar en esa misma ventana.
 2. Agregar opciones y guardar. Para mover una opción a un submenú, arrastrarla encima.
 3. Hacer clic en el ícono del systray para abrir el menú. Si no se ve, está en los íconos ocultos de la barra de tareas. Ejecutar `Scientia.TrayDeck.exe` de nuevo abre la configuración.
+
+![Ventana de configuración editando una lista de comandos](docs/images/settings.es.png)
 
 ## Compilación
 
