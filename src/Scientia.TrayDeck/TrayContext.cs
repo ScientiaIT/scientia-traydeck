@@ -13,6 +13,7 @@ namespace Scientia.TrayDeck
     /// <summary>Ícono del systray y su menú. No hay ventana principal: la configuración se crea a demanda.</summary>
     public sealed class TrayContext : ApplicationContext
     {
+        private readonly Icon _icon = new Icon(typeof(TrayContext), "app.ico");
         private readonly NotifyIcon _tray;
         private readonly Control _ui = new Control(); // Para volver al hilo de la interfaz.
         private readonly HotkeyManager _hotkeys;
@@ -43,7 +44,8 @@ namespace Scientia.TrayDeck
 
             _tray = new NotifyIcon
             {
-                Icon = new Icon(typeof(TrayContext), "app.ico"),
+                // Sin pedir el tamaño, Windows achicaría la imagen de 32 px en vez de usar la dibujada para la bandeja.
+                Icon = new Icon(_icon, SystemInformation.SmallIconSize),
                 Text = AppPaths.AppName,
                 Visible = true
             };
@@ -165,7 +167,7 @@ namespace Scientia.TrayDeck
                 return;
             }
             _settings = new SettingsForm(ConfigStore.Clone(_config), Autostart.IsEnabled(), _launcher.Run);
-            _settings.Icon = _tray.Icon;
+            _settings.Icon = _icon;
             _settings.Saved += (config, autostart) =>
             {
                 ConfigStore.Save(config, AppPaths.ConfigFile);
