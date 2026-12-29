@@ -40,6 +40,13 @@ namespace Scientia.TrayDeck
             }
         }
 
+        /// <summary>Identifica el ícono de una opción: dos opciones con la misma clave muestran el mismo.</summary>
+        public static string Key(MenuEntry e)
+        {
+            var target = e.Type == EntryType.Folder || e.Type == EntryType.App ? e.Path : null;
+            return string.Join("|", e.Type, e.Shell, e.Icon, target);
+        }
+
         private static Image FromFile(string path)
         {
             if (!File.Exists(path)) return null;

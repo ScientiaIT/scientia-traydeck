@@ -10,6 +10,8 @@ namespace Scientia.TrayDeck
     {
         private readonly AppConfig _config; // Copia de trabajo: solo se aplica al guardar.
         private readonly TreeView _tree = new TreeView();
+        private readonly ImageList _icons = new ImageList { ColorDepth = ColorDepth.Depth32Bit, ImageSize = SystemInformation.SmallIconSize };
+        private readonly Timer _iconDelay = new Timer { Interval = 400 };
         private readonly EntryEditor _editor;
         private readonly CheckBox _autostart = new CheckBox();
         private readonly ComboBox _language = new ComboBox();
@@ -36,6 +38,7 @@ namespace Scientia.TrayDeck
             // Lista de opciones y sus botones.
             _tree.Dock = DockStyle.Fill;
             _tree.HideSelection = false;
+            _tree.ImageList = _icons;
             _tree.AllowDrop = true;
             _tree.AfterSelect += (s, e) => ShowSelected();
             _tree.ItemDrag += (s, e) => _tree.DoDragDrop(e.Item, DragDropEffects.Move);
@@ -68,6 +71,14 @@ namespace Scientia.TrayDeck
             {
                 _dirty = true;
                 if (_tree.SelectedNode != null) _tree.SelectedNode.Text = Caption(Selected);
+                // Los íconos esperan a que se deje de escribir, para no buscar en el disco cada ruta a medio tipear.
+                _iconDelay.Stop();
+                _iconDelay.Start();
+            };
+            _iconDelay.Tick += (s, e) =>
+            {
+                _iconDelay.Stop();
+                RefreshIcons(_tree.Nodes);
             };
             _editor.HotkeyFocus += focused => SetCapturing(focused);
 
@@ -109,6 +120,12 @@ namespace Scientia.TrayDeck
             Controls.Add(bottom);
             ResumeLayout(true);
 
+            Disposed += (s, e) =>
+            {
+                _iconDelay.Dispose();
+                _icons.Dispose();
+            };
+
             RebuildTree(_config.Items.FirstOrDefault());
         }
 
@@ -131,6 +148,7 @@ namespace Scientia.TrayDeck
             _tree.BeginUpdate();
             _tree.Nodes.Clear();
             Fill(_tree.Nodes, _config.Items);
+            RefreshIcons(_tree.Nodes);
             _tree.ExpandAll();
             _tree.EndUpdate();
             _tree.SelectedNode = select == null ? null : FindNode(_tree.Nodes, select);
@@ -144,6 +162,24 @@ namespace Scientia.TrayDeck
                 var node = nodes.Add(Caption(entry));
                 node.Tag = entry;
                 if (entry.Items != null) Fill(node.Nodes, entry.Items);
+            }
+        }
+
+        /// <summary>Muestra en cada nodo el mismo ícono que tiene su opción en el menú.</summary>
+        private void RefreshIcons(TreeNodeCollection nodes)
+        {
+            foreach (TreeNode node in nodes)
+            {
+                var entry = (MenuEntry)node.Tag;
+                var key = IconLoader.Key(entry);
+                if (node.ImageKey != key)
+                {
+                    // Sin una imagen vacía, las opciones sin ícono mostrarían el primero de la lista.
+                    if (!_icons.Images.ContainsKey(key))
+                        _icons.Images.Add(key, IconLoader.Load(entry) ?? new Bitmap(_icons.ImageSize.Width, _icons.ImageSize.Height));
+                    node.ImageKey = node.SelectedImageKey = key;
+                }
+                RefreshIcons(node.Nodes);
             }
         }
 
