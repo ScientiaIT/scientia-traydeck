@@ -80,7 +80,7 @@ Example:
 
 ## Disclaimer
 
-TrayDeck is developed by [Scientia](https://scientia.dev) and provided "as is", without warranty of any kind, express or implied. To the maximum extent permitted by law, Scientia is not liable for any damages, data loss or other harm arising from its use, from the inability to use it, or from the commands, applications and links run with it. Users are responsible for what they configure and run.
+TrayDeck is developed by [Scientia](https://scientia.dev/en/) and provided "as is", without warranty of any kind, express or implied. To the maximum extent permitted by law, Scientia is not liable for any damages, data loss or other harm arising from its use, from the inability to use it, or from the commands, applications and links run with it. Users are responsible for what they configure and run.
 
 ## Adding a language
 

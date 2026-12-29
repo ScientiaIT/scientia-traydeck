@@ -63,6 +63,7 @@ namespace Scientia.TrayDeck
             { "about.title", new[] { "Acerca de TrayDeck", "About TrayDeck", "Sobre o TrayDeck" } },
             { "about.version", new[] { "Versión", "Version", "Versão" } },
             { "about.description", new[] { "Un menú para el área de notificación de Windows, definido por el usuario. Desarrollado por Scientia.", "A Windows system tray menu that you define yourself. Developed by Scientia.", "Um menu para a área de notificação do Windows, definido pelo usuário. Desenvolvido pela Scientia." } },
+            { "about.website", new[] { "https://scientia.dev/", "https://scientia.dev/en/", "https://scientia.dev/pt/" } },
             { "about.disclaimer", new[] {
                 "Este programa se ofrece «tal cual», sin garantías de ningún tipo, expresas ni implícitas. En la máxima medida que permita la ley, Scientia no se responsabiliza por daños, pérdida de datos ni otros perjuicios derivados de su uso, de la imposibilidad de usarlo o de los comandos, aplicaciones y enlaces que se ejecuten con él. Cada usuario es responsable de lo que configura y ejecuta.",
                 "This program is provided “as is”, without warranty of any kind, express or implied. To the maximum extent permitted by law, Scientia is not liable for any damages, data loss or other harm arising from its use, from the inability to use it, or from the commands, applications and links run with it. Users are responsible for what they configure and run.",

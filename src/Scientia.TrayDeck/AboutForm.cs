@@ -8,7 +8,6 @@ namespace Scientia.TrayDeck
     /// <summary>Ventana «Acerca de»: versión, enlace al sitio de Scientia y descargo de responsabilidad.</summary>
     public sealed class AboutForm : Form
     {
-        private const string Website = "https://scientia.dev";
         private const int TextWidth = 400;
 
         /// <param name="icon">Ícono de la aplicación, con todos sus tamaños.</param>
@@ -33,8 +32,9 @@ namespace Scientia.TrayDeck
             using (var large = new Icon(icon, 64, 64)) logo.Image = large.ToBitmap();
             var name = MakeLabel(AppPaths.AppName, 0);
             name.Font = new Font(Font.FontFamily, Font.Size * 1.8F, FontStyle.Bold);
-            var link = new LinkLabel { Text = Website, AutoSize = true, Margin = new Padding(0, 0, 0, 16) };
-            link.LinkClicked += (s, e) => open(Website);
+            var website = L.T("about.website");
+            var link = new LinkLabel { Text = website, AutoSize = true, Margin = new Padding(0, 0, 0, 16) };
+            link.LinkClicked += (s, e) => open(website);
             var close = new Button { Text = L.T("about.close"), AutoSize = true, MinimumSize = new Size(82, 28), Anchor = AnchorStyles.Right, Margin = Padding.Empty };
             close.Click += (s, e) => Close();
             AcceptButton = close;
