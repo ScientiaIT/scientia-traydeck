@@ -20,6 +20,7 @@ namespace Scientia.TrayDeck
         private readonly Launcher _launcher;
         private AppConfig _config;
         private SettingsForm _settings;
+        private AboutForm _about;
         private string _notificationLog;
 
         public TrayContext()
@@ -105,6 +106,7 @@ namespace Scientia.TrayDeck
                 Directory.CreateDirectory(AppPaths.LogDir);
                 OpenPath(AppPaths.LogDir);
             });
+            menu.Items.Add(L.T("menu.about"), null, (s, e) => OpenAbout());
             menu.Items.Add(L.T("menu.exit"), null, (s, e) => ExitThread());
             return menu;
         }
@@ -188,6 +190,25 @@ namespace Scientia.TrayDeck
             };
             _settings.Show();
             _settings.Activate();
+        }
+
+        // --- Acerca de ---
+
+        private void OpenAbout()
+        {
+            if (_about != null)
+            {
+                _about.Activate();
+                return;
+            }
+            _about = new AboutForm(_icon, OpenPath);
+            _about.FormClosed += (s, e) =>
+            {
+                _about.Dispose();
+                _about = null;
+            };
+            _about.Show();
+            _about.Activate();
         }
 
         // --- Notificaciones ---

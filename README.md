@@ -18,9 +18,9 @@ Items can have their own icon and, if they run something, a global hotkey. The i
 
 ## Usage
 
-1. Run `TrayDeck.exe`. The first time, it opens the settings and registers itself to start with Windows. You can turn that off in the same window.
+1. Run `Scientia.TrayDeck.exe`. The first time, it opens the settings and registers itself to start with Windows. You can turn that off in the same window.
 2. Add items and save. Drag items onto a submenu to move them into it.
-3. Click the tray icon to open the menu. If you can't see it, look in the hidden icons area of the taskbar. Running `TrayDeck.exe` again opens the settings.
+3. Click the tray icon to open the menu. If you can't see it, look in the hidden icons area of the taskbar. Running `Scientia.TrayDeck.exe` again opens the settings.
 
 ## Building
 
@@ -78,6 +78,18 @@ Example:
 - On keyboards with AltGr, `Ctrl+Alt` is the same as `AltGr`. Avoid combinations you use for typing symbols.
 - `config.json` can contain commands that run as administrator. Don't use a file from someone you don't trust.
 
+## Disclaimer
+
+TrayDeck is developed by [Scientia](https://scientia.dev) and provided "as is", without warranty of any kind, express or implied. To the maximum extent permitted by law, Scientia is not liable for any damages, data loss or other harm arising from its use, from the inability to use it, or from the commands, applications and links run with it. Users are responsible for what they configure and run.
+
 ## Adding a language
 
 All the texts are in `src/Scientia.TrayDeck/L.cs`. Add the language code and name, and one more column to each entry.
+
+## License
+
+Copyright 2026 Scientia Soluciones Informáticas SRL. Developed by Gustavo Cantero.
+
+TrayDeck is distributed under the [Apache License 2.0](LICENSE).
+
+"Scientia" is a registered trademark in Argentina. The Scientia and TrayDeck names, the logo and the `app.ico` file are not covered by the license. Modified versions that are distributed must use a different name and icon.

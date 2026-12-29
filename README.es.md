@@ -18,9 +18,9 @@ Las opciones pueden tener un ícono propio y, si ejecutan algo, un atajo de tecl
 
 ## Uso
 
-1. Ejecutar `TrayDeck.exe`. La primera vez abre la configuración y se registra para iniciar con Windows. Se puede desactivar en esa misma ventana.
+1. Ejecutar `Scientia.TrayDeck.exe`. La primera vez abre la configuración y se registra para iniciar con Windows. Se puede desactivar en esa misma ventana.
 2. Agregar opciones y guardar. Para mover una opción a un submenú, arrastrarla encima.
-3. Hacer clic en el ícono del systray para abrir el menú. Si no se ve, está en los íconos ocultos de la barra de tareas. Ejecutar `TrayDeck.exe` de nuevo abre la configuración.
+3. Hacer clic en el ícono del systray para abrir el menú. Si no se ve, está en los íconos ocultos de la barra de tareas. Ejecutar `Scientia.TrayDeck.exe` de nuevo abre la configuración.
 
 ## Compilación
 
@@ -78,6 +78,18 @@ Ejemplo:
 - En teclados con AltGr, `Ctrl+Alt` equivale a `AltGr`. Conviene evitar combinaciones que se usen para escribir símbolos.
 - `config.json` puede contener comandos que se ejecutan como administrador. No usar archivos de origen desconocido.
 
+## Descargo de responsabilidad
+
+TrayDeck es un desarrollo de [Scientia](https://scientia.dev) y se ofrece «tal cual», sin garantías de ningún tipo, expresas ni implícitas. En la máxima medida que permita la ley, Scientia no se responsabiliza por daños, pérdida de datos ni otros perjuicios derivados de su uso, de la imposibilidad de usarlo o de los comandos, aplicaciones y enlaces que se ejecuten con él. Cada usuario es responsable de lo que configura y ejecuta.
+
 ## Agregar un idioma
 
 Todos los textos están en `src/Scientia.TrayDeck/L.cs`. Hay que sumar el código y el nombre del idioma, y una columna más en cada entrada.
+
+## Licencia
+
+Copyright 2026 Scientia Soluciones Informáticas SRL. Desarrollado por Gustavo Cantero.
+
+TrayDeck se distribuye bajo la [licencia Apache 2.0](LICENSE).
+
+«Scientia» es una marca registrada en Argentina. Los nombres Scientia y TrayDeck, el logo y el archivo `app.ico` no están incluidos en la licencia. Las versiones modificadas que se distribuyan deben usar otro nombre y otro ícono.

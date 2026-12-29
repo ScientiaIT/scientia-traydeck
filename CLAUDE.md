@@ -13,17 +13,17 @@ $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere
 & $msbuild src\Scientia.TrayDeck.slnx /p:Configuration=Release /v:minimal
 ```
 
-Output: `src\Scientia.TrayDeck\bin\<Configuration>\TrayDeck.exe`. There are no tests and no linter.
+Output: `src\Scientia.TrayDeck\bin\<Configuration>\Scientia.TrayDeck.exe`. There are no tests and no linter.
 
 - New `.cs` files must be added to `Scientia.TrayDeck.csproj` as `<Compile Include>`; there is no globbing.
 - `LangVersion` is 7.3: no newer C# syntax.
-- The root namespace is `Scientia.TrayDeck`, but the assembly is `TrayDeck`. The icon is loaded with `new Icon(typeof(TrayContext), "app.ico")`, so its `LogicalName` in the csproj must keep the namespace as prefix.
+- The root namespace and the assembly are `Scientia.TrayDeck`, but the product name (`AppPaths.AppName`: data folders, `Run` value, UI) is `TrayDeck`. The icon is loaded with `new Icon(typeof(TrayContext), "app.ico")`, so its `LogicalName` in the csproj must keep the namespace as prefix.
 
 Running the app touches the real user profile: it reads and writes `%APPDATA%\TrayDeck\config.json`, and when that file doesn't exist it registers the running exe under `HKCU\...\Run`. It is single-instance: launching it while another copy is running only opens that copy's settings window, so a new build isn't exercised until the old one exits.
 
 ## Architecture
 
-`Program` enforces the single instance with a named `EventWaitHandle` and runs `TrayContext`, an `ApplicationContext` with no main window that owns everything else: tray icon, menu, `HotkeyManager`, `Launcher`, the live `AppConfig` and the on-demand `SettingsForm`.
+`Program` enforces the single instance with a named `EventWaitHandle` and runs `TrayContext`, an `ApplicationContext` with no main window that owns everything else: tray icon, menu, `HotkeyManager`, `Launcher`, the live `AppConfig` and the on-demand `SettingsForm` and `AboutForm`.
 
 **Config flow.** `SettingsForm` edits a clone of the config (`ConfigStore.Clone`, a JSON round trip). On save it raises `Saved`; `TrayContext` persists the clone, swaps it in as the live config and calls `ApplyConfig`, which rebuilds the whole menu and re-registers all hotkeys. The live config is never mutated in place.
 

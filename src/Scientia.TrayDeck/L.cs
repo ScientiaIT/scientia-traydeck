@@ -33,6 +33,7 @@ namespace Scientia.TrayDeck
             { "menu.empty", new[] { "(sin opciones)", "(no items)", "(sem opções)" } },
             { "menu.settings", new[] { "Configuración…", "Settings…", "Configurações…" } },
             { "menu.logs", new[] { "Ver logs", "View logs", "Ver logs" } },
+            { "menu.about", new[] { "Acerca de TrayDeck", "About TrayDeck", "Sobre o TrayDeck" } },
             { "menu.exit", new[] { "Salir", "Exit", "Sair" } },
 
             { "type.Folder", new[] { "Abrir carpeta", "Open folder", "Abrir pasta" } },
@@ -58,6 +59,15 @@ namespace Scientia.TrayDeck
             { "settings.discard", new[] { "Hay cambios sin guardar. ¿Descartarlos?", "There are unsaved changes. Discard them?", "Há alterações não salvas. Descartá-las?" } },
             { "settings.none", new[] { "Agregar una opción o seleccionar una de la lista para editarla.", "Add an item, or select one from the list to edit it.", "Adicione uma opção ou selecione uma da lista para editá-la." } },
             { "settings.separator", new[] { "El separador no tiene opciones.", "Separators have no options.", "O separador não tem opções." } },
+
+            { "about.title", new[] { "Acerca de TrayDeck", "About TrayDeck", "Sobre o TrayDeck" } },
+            { "about.version", new[] { "Versión", "Version", "Versão" } },
+            { "about.description", new[] { "Un menú para el área de notificación de Windows, definido por el usuario. Desarrollado por Scientia.", "A Windows system tray menu that you define yourself. Developed by Scientia.", "Um menu para a área de notificação do Windows, definido pelo usuário. Desenvolvido pela Scientia." } },
+            { "about.disclaimer", new[] {
+                "Este programa se ofrece «tal cual», sin garantías de ningún tipo, expresas ni implícitas. En la máxima medida que permita la ley, Scientia no se responsabiliza por daños, pérdida de datos ni otros perjuicios derivados de su uso, de la imposibilidad de usarlo o de los comandos, aplicaciones y enlaces que se ejecuten con él. Cada usuario es responsable de lo que configura y ejecuta.",
+                "This program is provided “as is”, without warranty of any kind, express or implied. To the maximum extent permitted by law, Scientia is not liable for any damages, data loss or other harm arising from its use, from the inability to use it, or from the commands, applications and links run with it. Users are responsible for what they configure and run.",
+                "Este programa é oferecido “no estado em que se encontra”, sem garantias de qualquer tipo, expressas ou implícitas. Na máxima extensão permitida pela lei, a Scientia não se responsabiliza por danos, perda de dados ou outros prejuízos decorrentes do seu uso, da impossibilidade de usá-lo ou dos comandos, aplicativos e links executados com ele. Cada usuário é responsável pelo que configura e executa." } },
+            { "about.close", new[] { "Cerrar", "Close", "Fechar" } },
 
             { "field.name", new[] { "Nombre:", "Name:", "Nome:" } },
             { "field.folder", new[] { "Carpeta:", "Folder:", "Pasta:" } },
